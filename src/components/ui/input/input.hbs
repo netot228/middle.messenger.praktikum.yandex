@@ -1,24 +1,31 @@
-<div class="input {{ class_modificator }}" data-required="{{ required }}">
+<div class="input {{ className }}" data-input-id="{{ inputId }}">
   <input
-    id="{{ input_id }}"
+    id="{{ inputId }}"
     class="input-field"
     type="{{ type }}"
     placeholder="{{ label }}"
     name="{{ name }}"
-    {{ disabled }}
+    {{#if disabled}}
+      disabled="true"
+    {{/if}}
     value="{{ value }}"
-    {{ required }}
+    {{#if required}}
+      required="true"
+    {{/if}}
     aria-label="{{ label }}"
     {{#if autocomplete}}
-      autocomplete = "{{ autocomplete }}"
+      autocomplete="{{ autocomplete }}"
+    {{/if}}
+    {{#if pattern}}
+      pattern="{{ pattern }}"
     {{/if}}
   />
 
   {{#if needLabel}}
-    <label class="input-label" for="{{ input_id }}">{{ label }}</label>
+    <label class="input-label" for="{{ inputId }}">{{ label }}</label>
 
-    {{#if alert_message}}
-      <span class="input-alert"> {{ alert_message }} </span>
+    {{#if errorMessage}}
+      <span class="input-alert"> {{ errorMessage }} </span>
     {{/if}}
   {{/if}}
 

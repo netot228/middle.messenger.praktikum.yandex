@@ -6,14 +6,11 @@ $settingHeight: 34px;
   height: 100vh;
   overflow: hidden;
 
-  &:before {
+  &::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url(/img/simple_pattern_test.svg);
+    inset: 0;
+    background: url("/img/simple_pattern_test.svg");
     background-size: 40%;
     opacity: 0.1;
   }
@@ -60,6 +57,7 @@ $settingHeight: 34px;
     background-size: 24px;
     background-position: 50%;
     transition: background-color 0.3s ease;
+
     &:hover {
       background-color: var(--bg-color);
     }
@@ -68,13 +66,14 @@ $settingHeight: 34px;
   &-search {
     position: relative;
     display: inline-flex;
-    height: $settingHeight;
+    height: $setting-height;
     flex-grow: 1;
 
     input[type="text"] {
       border: 1px solid var(--stroke-color);
       border-radius: 16px;
       padding: 4px 34px 4px 16px;
+
       &::placeholder {
         font: 400 12px/1 $sans;
         color: var(--gray);
@@ -123,12 +122,14 @@ $settingHeight: 34px;
       align-items: stretch;
       justify-content: start;
       gap: $gap * 3;
-      overflow-x: hidden;
-      overflow-y: scroll;
+      overflow: hidden scroll;
+
       @include useDecorateScrollBar(transparent, transparent);
+
       &:hover {
         @include useDecorateScrollBar(transparent, var(--stroke-color));
       }
+
       transition: scrollbar-color 0.6s ease;
     }
   }
@@ -172,7 +173,7 @@ $settingHeight: 34px;
         justify-content: center;
         font: 500 24px/1 $sans;
         color: #fff;
-        background: linear-gradient(135deg, rgb(0, 121, 145) 5%, rgb(120, 255, 214) 95%);
+        background: linear-gradient(135deg, rgb(0 121 145) 5%, rgb(120 255 214) 95%);
       }
     }
 
@@ -196,6 +197,7 @@ $settingHeight: 34px;
         font: 600 14px/1 $sans;
         color: var(--main);
       }
+
       &-time {
         display: inline-flex;
         margin-left: auto;
@@ -212,6 +214,7 @@ $settingHeight: 34px;
         overflow: hidden;
         text-overflow: ellipsis;
       }
+
       &-unread {
         position: absolute;
         bottom: $gap;
@@ -244,10 +247,7 @@ $settingHeight: 34px;
 
     &-entry {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       margin: auto;
       font: 500 16px/1 $sans;
       color: var(--main);
@@ -268,6 +268,7 @@ $settingHeight: 34px;
       justify-content: end;
       gap: $gap * 2;
     }
+
     &-header {
       position: absolute;
       top: 0;
@@ -293,15 +294,18 @@ $settingHeight: 34px;
         width: 34px;
         height: 34px;
         border-radius: 50%;
+
         img {
           display: block;
           height: 100%;
         }
       }
+
       .title {
         font: 500 16px/1 $sans;
         color: var(--main);
       }
+
       .menu {
         position: relative;
         display: inline-flex;
@@ -318,7 +322,8 @@ $settingHeight: 34px;
           z-index: 2;
           background-color: transparent;
           border-radius: 50%;
-          &:before {
+
+          &::before {
             content: "";
             position: absolute;
             width: 3px;
@@ -332,14 +337,17 @@ $settingHeight: 34px;
               0 6px 0 var(--bg-color-contrast);
           }
         }
+
         &:hover {
           .menu {
             &-button {
               background-color: var(--bg-color);
-              &:before {
+
+              &::before {
                 opacity: 0.6;
               }
             }
+
             &-content {
               width: fit-content;
               height: fit-content;
@@ -385,7 +393,7 @@ $settingHeight: 34px;
               opacity: 1;
             }
 
-            &:before {
+            &::before {
               content: "";
               display: inline-flex;
               width: 34px;
@@ -395,7 +403,7 @@ $settingHeight: 34px;
             }
 
             &.delete-user {
-              &:before {
+              &::before {
                 transform: rotate(45deg);
               }
             }
@@ -403,6 +411,7 @@ $settingHeight: 34px;
         }
       }
     }
+
     &-dialog {
       display: flex;
       width: 100%;
@@ -411,12 +420,14 @@ $settingHeight: 34px;
       justify-content: end;
       overflow: hidden;
       flex-grow: 1;
-      overflow-x: hidden;
       overflow-y: auto;
+
       @include useDecorateScrollBar(transparent, transparent);
+
       &:hover {
         @include useDecorateScrollBar(transparent, var(--stroke-color));
       }
+
       transition: scrollbar-color 0.6s ease;
 
       &-wrapper {
@@ -446,17 +457,17 @@ $settingHeight: 34px;
             margin-bottom: $gap;
           }
 
-          //
           &.self {
             align-self: end;
-            border-radius: 10px 10px 0 10px;
-            background: linear-gradient(135deg, rgb(131, 77, 206) 5%, rgb(43, 18, 94) 95%);
+            border-radius: 10px 10px 0;
+            background: linear-gradient(135deg, rgb(131 77 206) 5%, rgb(43 18 94) 95%);
             white-space: pre-wrap;
           }
+
           &.companion {
             align-self: start;
-            border-radius: 0 10px 10px 10px;
-            background: linear-gradient(35deg, rgb(20, 20, 20) 5%, rgb(53, 55, 66) 95%);
+            border-radius: 0 10px 10px;
+            background: linear-gradient(35deg, rgb(20 20 20) 5%, rgb(53 55 66) 95%);
           }
         }
       }
@@ -477,7 +488,8 @@ $settingHeight: 34px;
     &-form {
       position: relative;
       width: 100%;
-      padding: 10px 10px;
+      padding: 10px;
+
       // outline: 1px solid red;
       display: flex;
       flex-flow: row;
@@ -498,10 +510,12 @@ $settingHeight: 34px;
         &:hover {
           .media-button {
             background-color: var(--bg-color);
-            &:before {
+
+            &::before {
               opacity: 0.6;
             }
           }
+
           .media-content {
             padding: 10px 16px 64px 4px;
             width: fit-content;
@@ -532,17 +546,19 @@ $settingHeight: 34px;
             position: relative;
             z-index: 1;
             cursor: pointer;
+
             // background-color: transparent;
             // transition: background-color 0.3s ease;
 
-            &.add_picture {
-              .input-label:before {
+            &.add-picture {
+              .input-label::before {
                 background: var(--icon-picture) no-repeat 50%;
                 background-size: 24px;
               }
             }
-            &.add_file {
-              .input-label:before {
+
+            &.add-file {
+              .input-label::before {
                 background: var(--icon-file) no-repeat 50%;
                 background-size: 24px;
               }
@@ -556,10 +572,7 @@ $settingHeight: 34px;
 
             input[type="file"] {
               position: absolute;
-              top: 0;
-              left: 0;
-              right: 0;
-              bottom: 0;
+              inset: 0;
               z-index: -1;
               opacity: 0;
               color: transparent;
@@ -580,7 +593,7 @@ $settingHeight: 34px;
               transform: translateY(0);
               transition: opacity 0.3s ease;
 
-              &:before {
+              &::before {
                 content: "";
                 display: inline-block;
                 width: 34px;
@@ -593,10 +606,7 @@ $settingHeight: 34px;
         &-button {
           position: absolute;
           z-index: 2;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          inset: 0;
           font-size: 0;
           color: transparent;
           border-radius: 50%;
@@ -604,14 +614,11 @@ $settingHeight: 34px;
           background-color: transparent;
           transition: background-color 0.3s ease;
 
-          &:before {
+          &::before {
             content: "";
             position: absolute;
             z-index: 2;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: var(--icon-paperclip) no-repeat 50%;
             background-size: 24px;
             opacity: 0.4;
@@ -626,13 +633,14 @@ $settingHeight: 34px;
         resize: none;
         field-sizing: content;
         max-height: 120px;
-        overflow-x: clip;
-        overflow-y: auto;
+        overflow: clip auto;
         cursor: text;
         padding: 4px 8px;
         font: 500 16px/1.25 $sans;
         color: var(--main);
+
         @include useDecorateScrollBar(transparent, transparent);
+
         &:hover {
           @include useDecorateScrollBar(transparent, var(--stroke-color));
         }
@@ -645,6 +653,7 @@ $settingHeight: 34px;
         height: 34px;
         border-radius: 50%;
         flex-shrink: 0;
+
         // background-color: red;
 
         &-button {
@@ -658,13 +667,10 @@ $settingHeight: 34px;
           cursor: pointer;
           transition: background-color 0.3s ease;
 
-          &:before {
+          &::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             background: var(--icon-smile) no-repeat 50%;
             opacity: 0.4;
             transition: opacity 0.3s ease;
@@ -674,6 +680,7 @@ $settingHeight: 34px;
         &:hover {
           .emoji-button {
             background-color: var(--bg-color);
+
             &::before {
               opacity: 0.6;
             }
@@ -735,6 +742,7 @@ $settingHeight: 34px;
           gap: 4px;
           max-height: 200px;
           overflow-y: auto;
+
           @include useDecorateScrollBar(transparent, transparent);
         }
 
@@ -764,13 +772,10 @@ $settingHeight: 34px;
         height: 34px;
         border-radius: 50%;
 
-        &:before {
+        &::before {
           content: "";
           position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
+          inset: 0;
           width: 12px;
           height: 12px;
           margin: auto;
@@ -783,8 +788,9 @@ $settingHeight: 34px;
 
         &:hover {
           background-color: var(--action-hover);
-          &:before {
-            transform: translateX(0px) rotate(45deg);
+
+          &::before {
+            transform: translateX(0) rotate(45deg);
           }
         }
       }

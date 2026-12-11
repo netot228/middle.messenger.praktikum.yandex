@@ -1,0 +1,45 @@
+{{! prettier-ignore }}
+<form class="form">
+
+  {{{Input
+      type="text"
+      ref="login"
+      name="login"
+      inputId="_id_input_login"
+      needLabel="true"
+      label="Логин"
+      errorMessage="Обязательное поле"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="username"
+  }}}
+
+  {{{Input
+      type="password"
+      ref="password"
+      name="password"
+      inputId="_id_input_password"
+      needLabel="true"
+      label="Пароль"
+      errorMessage="Обязательное поле"
+      required="required"
+  }}}
+
+  <div class="login-btn-place">
+
+    {{{Button
+        type='submit' ref="submit"
+        textContent="Войти"
+        className="login-submit"
+        ariaLabel="Войти"
+    }}}
+
+    {{{Link href="/#page=registration"
+        content="Зарегистрироваться"
+        className="like-btn"
+        ariaLabel="Зарегистрироваться"
+    }}}
+
+    </div>
+
+</form>

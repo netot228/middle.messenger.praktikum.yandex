@@ -1,0 +1,14 @@
+<a
+  class="action-link {{ className }}"
+  href="{{ href }}"
+  aria-label="{{ ariaLabel }}"
+  title="{{ ariaLabel }}"
+>
+
+  {{#if pastHtmlContent}}
+    {{{ content }}}
+  {{else}}
+    {{ content }}
+  {{/if}}
+
+  </a>

@@ -37,7 +37,7 @@ export default function renderChat(): HTMLElement {
       activeTab = tab;
       activePanel?.classList.remove("active");
 
-      let targetPanel = emojiBlock?.querySelector<HTMLDivElement>(
+      const targetPanel = emojiBlock?.querySelector<HTMLDivElement>(
         `.emoji-panel[data-group="${tab.dataset.group}"]`
       );
 
@@ -68,7 +68,7 @@ export default function renderChat(): HTMLElement {
 
   chatForm?.addEventListener("submit", e => {
     e.preventDefault();
-    let li = document.createElement("li");
+    const li = document.createElement("li");
     li.className = "message self";
     li.textContent = chatTextArea.value;
     chatTextArea.value = "";

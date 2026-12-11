@@ -1,34 +1,12 @@
-import "./registration.scss";
-import Handlebars from "handlebars";
-import template from "./registration.hbs?raw";
+import "./Registration.scss";
+import BaseComponent from "../../../core/BaseComponent";
+import tmpl from "./Registration.hbs?raw";
 
-const tmpl = Handlebars.compile(template);
+export default class Registration extends BaseComponent {
+  static componentName = "Registration";
+  protected template = tmpl;
+}
 
-// возвращать буду html элемент и вставлять там в дом
-// нужно, чтобы показать алерты по кнопке регистрации
-
-export default function renderRegistration(): HTMLElement {
-  const container = document.createElement("main");
-  container.innerHTML = tmpl({ title: "Регистрация" });
-
-  const registrationSubmit = container.querySelector<HTMLButtonElement>(".registration_submit");
-  if (registrationSubmit) {
-    registrationSubmit.addEventListener("click", e => {
-      e.preventDefault();
-
-      container
-        .querySelectorAll<HTMLDivElement>(".form .input[data-required='required']")
-        .forEach(el => {
-          const input = el.querySelector<HTMLInputElement>("input:required");
-          if (input?.value == "") {
-            el.classList.add("alarm");
-            setTimeout(() => {
-              el.classList.remove("alarm");
-            }, 1500);
-          }
-        });
-    });
-  }
-
-  return container;
+export function renderRegistration() {
+  return new Registration({}).getElement();
 }

@@ -6,11 +6,13 @@ body {
   width: 100%;
   height: 100%;
 }
+
 body {
   // font-size: 0;
   // line-height: 0;
 
   background: var(--bg-color);
+
   ::selection {
     color: var(--color-contrast);
     background-color: var(--bg-color-contrast);
@@ -19,10 +21,10 @@ body {
 
 @for $i from 1 through 10 {
   .pt#{$i} {
-    padding-top: calc(#{$i}*#{$gap});
+    padding-top: calc(#{$i} * #{$gap});
   }
   .mb#{$i} {
-    margin-bottom: calc(#{$i}*#{$gap});
+    margin-bottom: calc(#{$i} * #{$gap});
   }
 }
 
@@ -54,6 +56,7 @@ body {
 
 .input {
   $inputHeight: 34px;
+
   position: relative;
   display: inline-flex;
   width: 100%;
@@ -80,7 +83,7 @@ body {
     height: 100%;
     display: flex;
     align-items: center;
-    padding: 4px 0 4px;
+    padding: 4px 0;
     font: 700 16px/1 $sans;
     color: var(--main);
     border-bottom: 1px solid var(--stroke-color);
@@ -106,6 +109,7 @@ body {
       }
     }
   }
+
   &-alert {
     // display: none;
     position: absolute;
@@ -117,8 +121,10 @@ body {
       opacity 0.3s ease,
       top 0.3s ease;
   }
+
   &.alarm {
     box-shadow: inset 0 0 10px var(--accent);
+
     .input {
       &-alert {
         top: calc(100% + 5px);
@@ -147,35 +153,38 @@ body {
       background: var(--action-hover);
     }
   }
+
   &-minor {
     font: 500 14px/1 $sans;
     color: var(--action);
     transition: color 0.3s ease;
+
     &:hover {
       color: var(--action-hover);
     }
   }
 }
+
 .action-link {
   font: 500 14px/1 $sans;
   color: var(--action);
   transition: color 0.3s ease;
-  &.likeBtn {
+
+  &.like-btn {
     display: block;
     min-height: 34px;
     width: 100%;
     text-align: center;
   }
+
   &:hover {
     color: var(--action-hover);
   }
 }
+
 .modal {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -183,14 +192,12 @@ body {
 
   &-curtain {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     z-index: 1;
     background-color: var(--bg-color);
     opacity: 0.7;
   }
+
   &-wrapper {
     display: inline-flex;
     z-index: 10;
