@@ -1,5 +1,5 @@
 import BaseComponent from "../../../core/base-component";
-import type { EventListType } from "../../../types/eventTypes";
+import type { EventListType } from "../../../types/eventtypes";
 import tmpl from "./profile-avatar-form.hbs?raw";
 
 export interface ProfileAvatarFormProps {

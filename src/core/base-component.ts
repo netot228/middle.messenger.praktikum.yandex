@@ -1,5 +1,5 @@
 import Handlebars from "handlebars";
-import type { EventListType } from "../types/eventTypes";
+import type { EventListType } from "../types/eventtypes";
 
 export type ChildEntities = {
   component: BaseComponent<BaseComponentProps>;
