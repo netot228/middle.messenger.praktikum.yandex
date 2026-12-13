@@ -110,7 +110,8 @@ body {
     }
   }
 
-  &-alert {
+  &-alert,
+  &-notice {
     // display: none;
     position: absolute;
     top: 100%;
@@ -122,11 +123,21 @@ body {
       top 0.3s ease;
   }
 
-  &.alarm {
+  &.error {
     box-shadow: inset 0 0 10px var(--accent);
 
     .input {
       &-alert {
+        top: calc(100% + 5px);
+        opacity: 1;
+      }
+    }
+  }
+  &.notice {
+    box-shadow: inset 0 0 10px var(--accent);
+
+    .input {
+      &-notice {
         top: calc(100% + 5px);
         opacity: 1;
       }

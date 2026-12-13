@@ -1,0 +1,42 @@
+{{! prettier-ignore }}
+<form class="form form-avatar-change" novalidate>
+  <div class="photo">
+
+    <div class="photo-wrapper">
+      {{> Avatar
+        avatarUrl=avatar
+        name=login
+      }}
+
+    </div>
+    {{{ Button
+      type="button"
+      title=""
+      className="photo-change-btn"
+      ariaLabel="Сменить аватар"
+    }}}
+
+    <div class="photo-modal modal">
+      <div class="modal-curtain"></div>
+      <div class="photo-modal-wrapper modal-wrapper">
+        <div class="photo-modal-title">Загрузить новый аватар</div>
+        {{{ Input
+          type="file"
+          name="file"
+          inputId="_id_upload_avatar"
+          label="Выберите файл"
+          needLabel="true"
+          className="photo-upload"
+        }}}
+        {{{ Button
+          type="submit"
+          title="Поменять аватар"
+          ariaLabel="Поменять аватар"
+          className="profile-change-avatar-submit"
+        }}}
+      </div>
+    </div>
+
+  </div>
+  <h1 class="name">{{ displayName }}</h1>
+</form>

@@ -144,7 +144,7 @@ abstract class BaseComponent<P extends object = BaseComponentProps> {
     return this.domElement;
   }
 
-  public setProps(props: Partial<P>) {
+  public setProps(props: ComponentProps<P>) {
     this.props = { ...this.props, ...props };
     this.render();
   }

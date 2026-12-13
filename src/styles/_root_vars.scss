@@ -26,6 +26,8 @@
   --icon-picture: url("/img/ui/picture_bl.svg");
   --icon-file: url("/img/ui/file_bl.svg");
   --icon-pencil: url("/img/ui/pencil_bl.svg");
+  --icon-eye: url("/img/ui/eye_bl.svg");
+  --icon-eye-close: url("/img/ui/eye_close_bl.svg");
 }
 %setLightThemeVariables {
   @include setLightThemeVariables;
@@ -59,6 +61,8 @@
   --icon-picture: url("/img/ui/picture_wh.svg");
   --icon-file: url("/img/ui/file_wh.svg");
   --icon-pencil: url("/img/ui/pencil_wh.svg");
+  --icon-eye: url("/img/ui/eye_wh.svg");
+  --icon-eye-close: url("/img/ui/eye_close_wh.svg");
 }
 
 %setDarkThemeVariables {

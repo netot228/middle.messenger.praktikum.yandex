@@ -1,0 +1,40 @@
+{{! prettier-ignore }}
+<div id="_id_profile_container" class="profile">
+  <div class="profile-aside">{{{Link href="/#page=chat" className="back"}}}</div>
+
+  <div class="profile-mainarea">
+    <div class="profile-data">
+
+      {{!-- {{{ ProfileAvatarForm }}} --}}
+
+      {{{ ProfileDataForm }}}
+
+      {{{ ProfilePasswordForm }}}
+
+
+      <nav class="action-buttons" data-id="profile_main_btns">
+
+        {{{Link
+          href="/#page=profile&edit=true"
+          text="Изменить данные"
+          ariaLabel="Изменить данные"
+        }}}
+
+        {{{Link
+          href="/#page=profile&change_pass=true"
+          text="Изменить пароль"
+          ariaLabel="Изменить пароль"
+        }}}
+        {{{Link
+          href="/"
+          text="Выйти"
+          className="accent"
+          ariaLabel="Выйти"
+        }}}
+
+      </nav>
+
+    </div>
+
+  </div>
+</div>

@@ -2,6 +2,7 @@
   <input
     id="{{ inputId }}"
     class="input-field"
+    ref="inputField"
     type="{{ type }}"
     placeholder="{{ label }}"
     name="{{ name }}"
@@ -23,10 +24,14 @@
 
   {{#if needLabel}}
     <label class="input-label" for="{{ inputId }}">{{ label }}</label>
+  {{/if}}
 
-    {{#if errorMessage}}
-      <span class="input-alert"> {{ errorMessage }} </span>
-    {{/if}}
+  {{#if errorMessage}}
+    <span class="input-alert"> {{ errorMessage }} </span>
+  {{/if}}
+
+  {{#if noticeMessage}}
+    <span class="input-notice"> {{ noticeMessage }} </span>
   {{/if}}
 
 </div>
