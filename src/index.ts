@@ -7,8 +7,8 @@ import "./styles/common.scss";
 // import renderRegistration from "./templates/pages/registration/registration";
 // import renderChat from "./templates/pages/chat/chat";
 // import renderProfile from "./templates/pages/profile/profile";
-// import render404 from "./templates/pages/404/404";
-// import render5xx from "./templates/pages/5xx/5xx";
+import { renderPage404 } from "./pages/404/404";
+import { renderPage5xx } from "./pages/5xx/5xx";
 
 import { renderRegistration } from "./pages/Registration/Registration";
 import { renderLogin } from "./pages/Login/Login";
@@ -39,17 +39,16 @@ function routeByParams(root: HTMLElement) {
 
       break;
     case "chat":
-      // root.replaceChildren(renderChat());
       root.replaceChildren(renderChat() as Element);
       break;
     case "profile":
       root.replaceChildren(renderProfile() as Element);
       break;
     case "404":
-      // root.replaceChildren(render404());
+      root.replaceChildren(renderPage404() as Element);
       break;
     case "5xx":
-      // root.replaceChildren(render5xx());
+      root.replaceChildren(renderPage5xx() as Element);
       break;
     default:
       root.replaceChildren(renderLogin() as Element);

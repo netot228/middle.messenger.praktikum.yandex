@@ -4,14 +4,14 @@
 
     <div class="photo-wrapper">
       {{> Avatar
-        avatarUrl=avatar
-        name=login
+        avatarUrl=data.avatar
+        name=data.login
       }}
 
     </div>
     {{{ Button
       type="button"
-      title=""
+      textContent=""
       className="photo-change-btn"
       ariaLabel="Сменить аватар"
     }}}
@@ -30,7 +30,7 @@
         }}}
         {{{ Button
           type="submit"
-          title="Поменять аватар"
+          textContent="Поменять аватар"
           ariaLabel="Поменять аватар"
           className="profile-change-avatar-submit"
         }}}
@@ -38,5 +38,5 @@
     </div>
 
   </div>
-  <h1 class="name">{{ displayName }}</h1>
+  <h1 class="name">{{ data.display_name }}</h1>
 </form>

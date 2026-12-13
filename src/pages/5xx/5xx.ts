@@ -1,11 +1,12 @@
 import "./5xx.scss";
-import Handlebars from "handlebars";
-import template from "./5xx.hbs?raw";
+import BaseComponent from "../../core/BaseComponent";
+import tmpl from "./5xx.hbs?raw";
 
-const tmpl = Handlebars.compile(template);
+export default class Page5xx extends BaseComponent {
+  static componentName = "Page5xx";
+  protected template = tmpl;
+}
 
-export default function render5xx(): HTMLElement {
-  const container = document.createElement("main");
-  container.innerHTML = tmpl({});
-  return container;
+export function renderPage5xx() {
+  return new Page5xx({}).getElement();
 }

@@ -1,11 +1,12 @@
 import "./404.scss";
-import Handlebars from "handlebars";
-import template from "./404.hbs?raw";
+import BaseComponent from "../../core/BaseComponent";
+import tmpl from "./404.hbs?raw";
 
-const tmpl = Handlebars.compile(template);
+export default class Page404 extends BaseComponent {
+  static componentName = "Page404";
+  protected template = tmpl;
+}
 
-export default function render404(): HTMLElement {
-  const container = document.createElement("main");
-  container.innerHTML = tmpl({});
-  return container;
+export function renderPage404() {
+  return new Page404({}).getElement();
 }

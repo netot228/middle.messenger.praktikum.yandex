@@ -18,6 +18,8 @@ import Login from "../pages/Login/Login";
 import Registration from "../pages/Registration/Registration";
 import Chat from "../pages/Chat/Chat";
 import Profile from "../pages/Profile/Profile";
+import Page404 from "../pages/Profile/Profile";
+import Page5xx from "../pages/Profile/Profile";
 
 registerComponents(Link);
 registerComponents(Button);
@@ -37,6 +39,8 @@ registerComponents(Login);
 registerComponents(Registration);
 registerComponents(Chat);
 registerComponents(Profile);
+registerComponents(Page404);
+registerComponents(Page5xx);
 
 // регистрируем паршелы шаблонизатора, элементы и хелперы, которые не являются компонентами
 import Avatar from "../components/ui/avatar/avatar.hbs?raw";

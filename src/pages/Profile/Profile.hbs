@@ -5,29 +5,29 @@
   <div class="profile-mainarea">
     <div class="profile-data">
 
-      {{!-- {{{ ProfileAvatarForm }}} --}}
+      {{{ ProfileAvatarForm data=this ref="ProfileAvatarForm"}}}
 
-      {{{ ProfileDataForm }}}
+      {{{ ProfileDataForm data=this ref="ProfileDataForm"}}}
 
-      {{{ ProfilePasswordForm }}}
+      {{{ ProfilePasswordForm data=this ref="ProfilePasswordForm"}}}
 
 
       <nav class="action-buttons" data-id="profile_main_btns">
 
         {{{Link
           href="/#page=profile&edit=true"
-          text="Изменить данные"
+          content="Изменить данные"
           ariaLabel="Изменить данные"
         }}}
 
         {{{Link
           href="/#page=profile&change_pass=true"
-          text="Изменить пароль"
+          content="Изменить пароль"
           ariaLabel="Изменить пароль"
         }}}
         {{{Link
           href="/"
-          text="Выйти"
+          content="Выйти"
           className="accent"
           ariaLabel="Выйти"
         }}}

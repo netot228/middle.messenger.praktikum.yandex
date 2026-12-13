@@ -41,7 +41,7 @@ export default class RegistrationForm extends BaseComponent {
             passValueCheck = input.value;
           }
         }
-        if (input.name == "password_repeat" && passValueCheck != "") {
+        if (input.name == "password_confirm" && passValueCheck != "") {
           if (input.value !== passValueCheck) {
             addedClassName = "error";
             isFieldInvalid = true;
@@ -62,7 +62,7 @@ export default class RegistrationForm extends BaseComponent {
 
       if (invalid.length) {
         // alert();
-        console.dir(invalid);
+        console.error(invalid);
         return;
       }
 

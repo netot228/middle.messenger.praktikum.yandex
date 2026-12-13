@@ -14,6 +14,7 @@
       noticeMessage="Обязательное поле"
       required="required"
       autocomplete="email"
+      value=data.email
   }}}
 
   {{{Input
@@ -28,7 +29,8 @@
       noticeMessage="Обязательное поле"
       required="required"
       autocomplete="username"
-      pattern="[a-z0-9_\-]{3,16}"
+      pattern="[A-Za-z0-9_\-\s]{3,16}"
+      value=data.login
   }}}
 
   {{!-- в задании написано что имя должно быть не менее 3х букв, но это некорректно, моего друга зовут Ян, так что 2 --}}
@@ -45,6 +47,7 @@
       noticeMessage="Обязательное поле"
       required="required"
       pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+      value=data.first_name
   }}}
   {{!-- то же самое касается фамилии Ян Ли - реальное имя корейца из приморского края --}}
   {{{Input
@@ -60,6 +63,23 @@
       noticeMessage="Обязательное поле"
       required="required"
       pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+      value=data.second_name
+  }}}
+
+  {{{Input
+      type="text"
+      ref="display_name"
+      name="display_name"
+      disabled="disabled"
+      inputId="_id_input_display_name"
+      needLabel="true"
+      label="Имя в чате"
+      autocomplete="username"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-\s]{2,}"
+      value=data.display_name
   }}}
 
   {{!-- отдельный тип инпута для приведения к стандартному варианту в РФ +7 (123) 456-12-78 --}}
@@ -76,6 +96,15 @@
       required="required"
       autocomplete="tel"
       pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+      value=data.phone
+  }}}
+  {{{Input
+      type="hidden"
+      ref="profileId"
+      name="id"
+      inputId="_id_input_profile_id"
+      className="hide"
+      value=data.id
   }}}
 
   {{{Button
