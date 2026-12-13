@@ -1,6 +1,6 @@
 import "./profile.scss";
 import BaseComponent, { type ComponentProps } from "../../core/base-component";
-import type { EventListType } from "../../types/eventTypes";
+import type { EventListType } from "../../types/eventtypes";
 import tmpl from "./profile.hbs?raw";
 import formValidator from "../../helpers/form-validator";
 
