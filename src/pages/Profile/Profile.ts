@@ -2,6 +2,7 @@ import "./Profile.scss";
 import BaseComponent, { type ComponentProps } from "../../core/BaseComponent";
 import type { EventListType } from "../../types/eventTypes";
 import tmpl from "./Profile.hbs?raw";
+import formValidator from "../../helpers/formValidator";
 
 export interface ProfileProps {
   id: string;
@@ -102,69 +103,15 @@ export default class Profile extends BaseComponent<ProfileProps> {
       // тут логика проверки данных и отправка
       const form = e.target as HTMLFormElement;
 
-      // мы пока не будем обрабатывать файлы
+      formValidator(form)
+        .then(formData => {
+          this.setProps({ ...Object.fromEntries(formData.entries()) });
 
-      // проверяем пароли
-      /**
-       * требование к паролю
-       * 1 заглавная буква (?=.*[A-Z])
-       * 1 цифра (?=.*\d)
-       * допустимы буквы латинского алфавита и спецсимволы
-       * !@#$%^&*_+\-=
-       * итого
-       */
-      const passCheckingRegexp = /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d!@#$%^&*_+\-=]{8,}$/;
-      let passValueCheck = "";
-      const invalid = Array.from(form.querySelectorAll("input")).filter(input => {
-        let addedClassName = "";
-        let isFieldInvalid = false;
-        if (!input.validity.valid) {
-          console.dir(input);
-          isFieldInvalid = true;
-          addedClassName = input.value === "" ? "notice" : "error";
-        }
-
-        if (input.name == "password") {
-          if (!input.value.match(passCheckingRegexp)) {
-            addedClassName = "error";
-            isFieldInvalid = true;
-          } else {
-            passValueCheck = input.value;
-          }
-        }
-        if (input.name == "password_confirm" && passValueCheck != "") {
-          if (input.value !== passValueCheck) {
-            addedClassName = "error";
-            isFieldInvalid = true;
-          }
-        }
-        if (isFieldInvalid) {
-          const parent = input.parentElement as HTMLDivElement;
-          parent.classList.add(addedClassName);
-
-          setTimeout(() => {
-            parent.classList.remove(addedClassName);
-          }, 1500);
-        }
-
-        return isFieldInvalid;
-      });
-
-      if (invalid.length) {
-        console.error(invalid);
-        return;
-      }
-
-      const formData = new FormData(form);
-      console.log("данные изменены");
-      console.table([...formData.entries()]);
-
-      // вот так пока я делать не могу, ибо у меня жестко зашиты данные из const profileData и при перерендере
-      // window.location.href - вызывается renderProfile() с new Profile(profileData)
-      this.setProps({ ...Object.fromEntries(formData.entries()) });
-      // здесь какая-то логика отправки сообщения и обновления пропсов у родителя
-
-      window.location.href = "/#page=profile";
+          window.location.href = "/#page=profile";
+        })
+        .catch(err => {
+          console.error(err);
+        });
     },
   };
 }
