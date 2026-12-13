@@ -10,10 +10,10 @@ import "./styles/common.scss";
 import { renderPage404 } from "./pages/404/404";
 import { renderPage5xx } from "./pages/5xx/5xx";
 
-import { renderRegistration } from "./pages/Registration/Registration";
-import { renderLogin } from "./pages/Login/Login";
-import { renderChat } from "./pages/Chat/Chat";
-import { renderProfile } from "./pages/Profile/Profile";
+import { renderRegistration } from "./pages/registration/registration";
+import { renderLogin } from "./pages/login/login";
+import { renderChat } from "./pages/chat/chat";
+import { renderProfile } from "./pages/profile/profile";
 
 import renderMenu from "./components/ui/tmp-navigation/tmp-navigation";
 

@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./ChatItem.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./chat-item.hbs?raw";
 
 interface ShortMessageProps {
   author: string;

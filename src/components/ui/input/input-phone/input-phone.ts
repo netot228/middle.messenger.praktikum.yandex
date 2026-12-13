@@ -1,5 +1,5 @@
-import Input from "../Input";
-import tmpl from "../Input.hbs?raw";
+import Input from "../input";
+import tmpl from "../input.hbs?raw";
 
 export default class InputPhone extends Input {
   static componentName: string = "InputPhone";

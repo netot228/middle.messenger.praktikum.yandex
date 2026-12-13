@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./Input.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./input.hbs?raw";
 
 export interface InputProps {
   inputId: string;

@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./Link.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./link.hbs?raw";
 
 interface LinkProps {
   href: string;

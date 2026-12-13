@@ -1,6 +1,6 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./LoginForm.hbs?raw";
-import formValidator from "../../../helpers/formValidator";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./login-form.hbs?raw";
+import formValidator from "../../../helpers/form-validator";
 
 export default class LoginForm extends BaseComponent {
   static componentName = "LoginForm";

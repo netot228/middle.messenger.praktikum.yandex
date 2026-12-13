@@ -1,6 +1,6 @@
-import BaseComponent from "../../../core/BaseComponent";
+import BaseComponent from "../../../core/base-component";
 import type { EventListType } from "../../../types/eventTypes";
-import tmpl from "./ProfileAvatarForm.hbs?raw";
+import tmpl from "./profile-avatar-form.hbs?raw";
 
 export interface ProfileAvatarFormProps {
   currentPassword?: string;

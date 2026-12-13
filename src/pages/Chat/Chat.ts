@@ -1,12 +1,12 @@
-import "./Chat.scss";
-import BaseComponent from "../../core/BaseComponent";
-import tmpl from "./Chat.hbs?raw";
-import { type ChatItemProps } from "./ChatItem/ChatItem";
+import "./chat.scss";
+import BaseComponent from "../../core/base-component";
+import tmpl from "./chat.hbs?raw";
+import { type ChatItemProps } from "./chat-item/chat-item";
 
 import mockChatList from "../../mock/chats.json";
 import mockChatDialog from "../../mock/tmp_chat.json";
 
-import { type ChatData } from "./ChatDialog/ChatDialog";
+import { type ChatData } from "./chat-dialog/chat-dialog";
 
 interface ChatProps {
   chats?: ChatItemProps[];

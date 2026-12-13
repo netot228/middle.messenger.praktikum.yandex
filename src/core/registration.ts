@@ -1,25 +1,25 @@
 import Handlebars from "handlebars";
-import registerComponents from "./registerComponents";
-import Link from "../components/ui/Link/Link";
-import Button from "../components/ui/Button/Button";
-import Input from "../components/ui/Input/Input";
-import InputPhone from "../components/ui/Input/InputPhone/InputPhone";
-import InputPassword from "../components/ui/Input/InputPassword/InputPassword";
-import RegistrationForm from "../pages/Registration/RegistrationForm/RegistrationForm";
-import LoginForm from "../pages/Login/LoginForm/LoginForm";
-import ChatItem from "../pages/Chat/ChatItem/ChatItem";
-import ChatDialog from "../pages/Chat/ChatDialog/ChatDialog";
-import ProfileAvatarForm from "../pages/Profile/ProfileAvatarForm/ProfileAvatarForm";
-import ProfileDataForm from "../pages/Profile/ProfileDataForm/ProfileDataForm";
-import ProfilePasswordForm from "../pages/Profile/ProfilePasswordForm/ProfilePasswordForm";
+import registerComponents from "./register-components";
+import Link from "../components/ui/link/link";
+import Button from "../components/ui/button/button";
+import Input from "../components/ui/input/input";
+import InputPhone from "../components/ui/input/input-phone/input-phone";
+import InputPassword from "../components/ui/input/input-password/input-password";
+import RegistrationForm from "../pages/registration/registration-form/registration-form";
+import LoginForm from "../pages/login/login-form/login-form";
+import ChatItem from "../pages/chat/chat-item/chat-item";
+import ChatDialog from "../pages/chat/chat-dialog/chat-dialog";
+import ProfileAvatarForm from "../pages/profile/profile-avatar-form/profile-avatar-form";
+import ProfileDataForm from "../pages/profile/profile-data-form/profile-data-form";
+import ProfilePasswordForm from "../pages/profile/profile-password-form/profile-password-form";
 
 // pages
-import Login from "../pages/Login/Login";
-import Registration from "../pages/Registration/Registration";
-import Chat from "../pages/Chat/Chat";
-import Profile from "../pages/Profile/Profile";
-import Page404 from "../pages/Profile/Profile";
-import Page5xx from "../pages/Profile/Profile";
+import Login from "../pages/login/login";
+import Registration from "../pages/registration/registration";
+import Chat from "../pages/chat/chat";
+import Profile from "../pages/profile/profile";
+import Page404 from "../pages/profile/profile";
+import Page5xx from "../pages/profile/profile";
 
 registerComponents(Link);
 registerComponents(Button);
@@ -52,7 +52,7 @@ Handlebars.registerPartial({
   // components
 });
 
-import getInitials from "../helpers/getInitials";
+import getInitials from "../helpers/get-initials";
 
 Handlebars.registerHelper({
   getInitials,

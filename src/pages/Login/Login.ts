@@ -1,6 +1,6 @@
-import "./Login.scss";
-import BaseComponent from "../../core/BaseComponent";
-import tmpl from "./Login.hbs?raw";
+import "./login.scss";
+import BaseComponent from "../../core/base-component";
+import tmpl from "./login.hbs?raw";
 
 export default class Login extends BaseComponent {
   static componentName = "Login";

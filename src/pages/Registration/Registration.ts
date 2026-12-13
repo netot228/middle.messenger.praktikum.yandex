@@ -1,6 +1,6 @@
-import "./Registration.scss";
-import BaseComponent from "../../core/BaseComponent";
-import tmpl from "./Registration.hbs?raw";
+import "./registration.scss";
+import BaseComponent from "../../core/base-component";
+import tmpl from "./registration.hbs?raw";
 
 export default class Registration extends BaseComponent {
   static componentName = "Registration";

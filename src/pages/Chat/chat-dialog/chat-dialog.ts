@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./ChatDialog.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./chat-dialog.hbs?raw";
 
 // пока не знаю какой формат будет у чатиков, составляю под свой мок
 interface ChatMessage {

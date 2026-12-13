@@ -1,5 +1,5 @@
 import "./404.scss";
-import BaseComponent from "../../core/BaseComponent";
+import BaseComponent from "../../core/base-component";
 import tmpl from "./404.hbs?raw";
 
 export default class Page404 extends BaseComponent {

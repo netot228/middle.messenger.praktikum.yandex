@@ -1,5 +1,5 @@
 import "./5xx.scss";
-import BaseComponent from "../../core/BaseComponent";
+import BaseComponent from "../../core/base-component";
 import tmpl from "./5xx.hbs?raw";
 
 export default class Page5xx extends BaseComponent {

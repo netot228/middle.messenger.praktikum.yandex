@@ -1,8 +1,8 @@
-import "./Profile.scss";
-import BaseComponent, { type ComponentProps } from "../../core/BaseComponent";
+import "./profile.scss";
+import BaseComponent, { type ComponentProps } from "../../core/base-component";
 import type { EventListType } from "../../types/eventTypes";
-import tmpl from "./Profile.hbs?raw";
-import formValidator from "../../helpers/formValidator";
+import tmpl from "./profile.hbs?raw";
+import formValidator from "../../helpers/form-validator";
 
 export interface ProfileProps {
   id: string;

@@ -1,6 +1,6 @@
-import "./InputPassword.scss";
-import Input from "../Input";
-import tmpl from "./InputPassword.hbs?raw";
+import "./input-password.scss";
+import Input from "../input";
+import tmpl from "./input-password.hbs?raw";
 
 export default class InputPassword extends Input {
   static componentName: string = "InputPassword";

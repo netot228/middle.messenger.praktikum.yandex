@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./Button.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./button.hbs?raw";
 
 interface ButtonProps {
   type: string;

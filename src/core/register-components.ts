@@ -1,4 +1,4 @@
-import type { ChildEntities, ComponentConstructor } from "./BaseComponent.ts";
+import type { ChildEntities, ComponentConstructor } from "./base-component.ts";
 import Handlebars, { type HelperOptions } from "handlebars";
 
 export default function registerComponents(Component: ComponentConstructor) {

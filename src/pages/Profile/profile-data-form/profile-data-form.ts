@@ -1,5 +1,5 @@
-import BaseComponent from "../../../core/BaseComponent";
-import tmpl from "./ProfileDataForm.hbs?raw";
+import BaseComponent from "../../../core/base-component";
+import tmpl from "./profile-data-form.hbs?raw";
 
 export interface ProfileDataFormProps {
   currentPassword?: string;
