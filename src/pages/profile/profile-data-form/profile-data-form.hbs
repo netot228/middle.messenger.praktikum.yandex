@@ -1,0 +1,123 @@
+{{! prettier-ignore }}
+<form class="form form-profile-data" novalidate>
+
+  {{!-- type email браузер валидирует самостоятельно, проверяем только валидность input.validity.valid --}}
+  {{{Input
+      type="email"
+      ref="email"
+      name="email"
+      disabled="disabled"
+      inputId="_id_input_mail"
+      needLabel="true"
+      label="Почта"
+      errorMessage="Укажите корректный почтовый адрес"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="email"
+      value=data.email
+  }}}
+
+  {{{Input
+      type="text"
+      ref="login"
+      name="login"
+      disabled="disabled"
+      inputId="_id_input_login"
+      needLabel="true"
+      label="Логин"
+      errorMessage="Только латинские буквы, цифры и знаки '_' '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="username"
+      pattern="[A-Za-z0-9_\-\s]{3,16}"
+      value=data.login
+  }}}
+
+  {{!-- в задании написано что имя должно быть не менее 3х букв, но это некорректно, моего друга зовут Ян, так что 2 --}}
+  {{{Input
+      type="text"
+      ref="first_name"
+      name="first_name"
+      disabled="disabled"
+      inputId="_id_input_name"
+      needLabel="true"
+      label="Имя"
+      autocomplete="given-name"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+      value=data.first_name
+  }}}
+  {{!-- то же самое касается фамилии Ян Ли - реальное имя корейца из приморского края --}}
+  {{{Input
+      type="text"
+      ref="second_name"
+      name="second_name"
+      disabled="disabled"
+      inputId="_id_input_surname"
+      needLabel="true"
+      label="Фамилия"
+      autocomplete="family-name"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+      value=data.second_name
+  }}}
+
+  {{{Input
+      type="text"
+      ref="display_name"
+      name="display_name"
+      disabled="disabled"
+      inputId="_id_input_display_name"
+      needLabel="true"
+      label="Имя в чате"
+      autocomplete="username"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-\s]{2,}"
+      value=data.display_name
+  }}}
+
+  {{!-- отдельный тип инпута для приведения к стандартному варианту в РФ +7 (123) 456-12-78 --}}
+  {{{InputPhone
+      type="phone"
+      ref="phone"
+      name="phone"
+      disabled="disabled"
+      inputId="_id_input_phone"
+      needLabel="true"
+      label="Телефон"
+      errorMessage="Укажите корректный номер"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="tel"
+      pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+      value=data.phone
+  }}}
+  {{{Input
+      type="hidden"
+      ref="profileId"
+      name="id"
+      inputId="_id_input_profile_id"
+      className="hide"
+      value=data.id
+  }}}
+
+  {{{Button
+      type='submit' ref="submit"
+      textContent="Изменить данные"
+      className="profile-submit profile-change-data-submit"
+      ariaLabel="Изменить данные"
+  }}}
+
+  {{{Link href="/#page=profile"
+      content="Отмена"
+      className="profile-submit-cancel"
+      ariaLabel="Отмена"
+  }}}
+
+</form>

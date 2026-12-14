@@ -9,15 +9,12 @@
   --bg-color-light: #d5def6;
   --bg-color-contrast: #202020;
   --color-contrast: #f1f4fc;
-
   --stroke-color: #dfdfdf;
-
   --main: #333;
   --action: #3369f3;
   --action-hover: #5e8bff;
   --gray: #969696;
   --color-gray-dark: #757575;
-
   --accent: #c9181e;
 
   // some icons
@@ -29,6 +26,8 @@
   --icon-picture: url("/img/ui/picture_bl.svg");
   --icon-file: url("/img/ui/file_bl.svg");
   --icon-pencil: url("/img/ui/pencil_bl.svg");
+  --icon-eye: url("/img/ui/eye_bl.svg");
+  --icon-eye-close: url("/img/ui/eye_close_bl.svg");
 }
 %setLightThemeVariables {
   @include setLightThemeVariables;
@@ -45,16 +44,14 @@
   --bg-color-light: #303030;
   --bg-color-contrast: #f1f4fc;
   --color-contrast: #202020;
-
   --stroke-color: #5e5e5e;
-
   --main: #ccc;
   --action: #3369f3;
   --action-hover: #779dff;
   --gray: #969696;
   --color-gray-dark: #757575;
-
   --accent: #ff2121;
+
   // some icons
   --icon-search: url("/img/ui/search_wh.svg");
   --icon-profile: url("/img/ui/profile_wh.svg");
@@ -64,6 +61,8 @@
   --icon-picture: url("/img/ui/picture_wh.svg");
   --icon-file: url("/img/ui/file_wh.svg");
   --icon-pencil: url("/img/ui/pencil_wh.svg");
+  --icon-eye: url("/img/ui/eye_wh.svg");
+  --icon-eye-close: url("/img/ui/eye_close_wh.svg");
 }
 
 %setDarkThemeVariables {
@@ -74,6 +73,7 @@
   :root {
     @include setDarkThemeVariables;
   }
+
   :root[data-theme="light"] {
     @include setLightThemeVariables;
   }
@@ -83,6 +83,7 @@
   :root {
     @include setLightThemeVariables;
   }
+
   :root[data-theme="dark"] {
     @include setDarkThemeVariables;
   }

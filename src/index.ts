@@ -1,17 +1,15 @@
+import "./core/registration";
 import "./styles/common.scss";
-import registerAllPartials from "./register";
 
-// все страницы подгрузим пока сюда
-import renderLogin from "./templates/pages/login/login";
-import renderRegistration from "./templates/pages/registration/registration";
-import renderChat from "./templates/pages/chat/chat";
-import renderProfile from "./templates/pages/profile/profile";
-import render404 from "./templates/pages/404/404";
-import render5xx from "./templates/pages/5xx/5xx";
+import { renderPage404 } from "./pages/404/404";
+import { renderPage5xx } from "./pages/5xx/5xx";
+
+import { renderRegistration } from "./pages/registration/registration";
+import { renderLogin } from "./pages/login/login";
+import { renderChat } from "./pages/chat/chat";
+import { renderProfile } from "./pages/profile/profile";
 
 import renderMenu from "./components/ui/tmp-navigation/tmp-navigation";
-
-registerAllPartials();
 
 const app = document.getElementById("app");
 if (!app) {
@@ -38,10 +36,10 @@ function routeByParams(root: HTMLElement) {
       root.replaceChildren(renderProfile());
       break;
     case "404":
-      root.replaceChildren(render404());
+      root.replaceChildren(renderPage404());
       break;
     case "5xx":
-      root.replaceChildren(render5xx());
+      root.replaceChildren(renderPage5xx());
       break;
     default:
       root.replaceChildren(renderLogin());

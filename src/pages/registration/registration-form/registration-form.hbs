@@ -1,0 +1,116 @@
+{{! prettier-ignore }}
+<form class="form" novalidate>
+
+  {{!-- type email браузер валидирует самостоятельно, проверяем только валидность input.validity.valid --}}
+  {{{Input
+      type="email"
+      ref="email"
+      name="email"
+      inputId="_id_input_mail"
+      needLabel="true"
+      label="Почта"
+      errorMessage="Укажите корректный почтовый адрес"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="email"
+  }}}
+
+  {{{Input
+      type="text"
+      ref="login"
+      name="login"
+      inputId="_id_input_login"
+      needLabel="true"
+      label="Логин"
+      errorMessage="Только латинские буквы, цифры и знаки '_' '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="username"
+      pattern="[a-z0-9_\-]{3,16}"
+  }}}
+
+  {{!-- в задании написано что имя должно быть не менее 3х букв, но это некорректно, моего друга зовут Ян, так что 2 --}}
+  {{{Input
+      type="text"
+      ref="first_name"
+      name="first_name"
+      inputId="_id_input_name"
+      needLabel="true"
+      label="Имя"
+      autocomplete="given-name"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+  }}}
+
+  {{{Input
+      type="text"
+      ref="second_name"
+      name="second_name"
+      inputId="_id_input_surname"
+      needLabel="true"
+      label="Фамилия"
+      autocomplete="family-name"
+      errorMessage="Только буквы латинского и русского алфавита и знак '-'"
+      noticeMessage="Обязательное поле"
+      required="required"
+      pattern="[A-Za-zА-Яа-яЁё\-]{2,}"
+  }}}
+
+  {{!-- отдельный тип инпута для приведения к стандартному варианту в РФ +7 (123) 456-12-78 --}}
+  {{{InputPhone
+      type="phone"
+      ref="phone"
+      name="phone"
+      inputId="_id_input_phone"
+      needLabel="true"
+      label="Телефон"
+      errorMessage="Укажите корректный номер"
+      noticeMessage="Обязательное поле"
+      required="required"
+      autocomplete="tel"
+      pattern="\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}"
+  }}}
+
+  {{!-- пароль валидируется внутри холдера инпута и по сабмиту, регулярка там --}}
+  {{{Input
+      type="password"
+      ref="password"
+      name="password"
+      inputId="_id_input_password"
+      needLabel="true"
+      label="Пароль"
+      errorMessage="Не менее 8 символов минимум одна заглавная буква и одна цифра"
+      noticeMessage="Обязательное поле"
+      required="required"
+  }}}
+
+  {{{Input
+      type="password"
+      ref="password_confirm"
+      name="password_confirm"
+      inputId="_id_input_password_confirm"
+      needLabel="true"
+      label="Пароль (еще раз)"
+      errorMessage="Введенные пароли не совпадают"
+      noticeMessage="Обязательное поле"
+      required="required"
+  }}}
+
+  <div class="registration-btn-place">
+    {{{Button
+        type='submit' ref="submit"
+        textContent="Зарегистрироваться"
+        className="registration-submit"
+        ariaLabel="Зарегистрироваться"
+    }}}
+
+    {{{Link href="/#page=login"
+        content="Войти"
+        className="like-btn"
+        ariaLabel="Войти"
+    }}}
+  </div>
+
+</form>
