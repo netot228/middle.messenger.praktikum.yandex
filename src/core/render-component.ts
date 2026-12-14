@@ -7,13 +7,14 @@ import {
 interface RenderComponentProps<P extends object = BaseComponentProps> {
   Component: ComponentConstructor<P>;
   data?: ComponentProps<P>;
+  tagName?: string;
 }
 export default function renderComponent<P extends object = BaseComponentProps>(
   props: RenderComponentProps<P>
 ): HTMLElement {
-  const { Component, data = {} } = props;
+  const { Component, data = {}, tagName = "main" } = props;
 
-  const container = document.createElement("main");
+  const container = document.createElement(tagName);
   const content = new Component(data).getElement();
   if (content && content instanceof HTMLElement) {
     container.append(content);
