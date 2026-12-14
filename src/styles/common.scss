@@ -219,3 +219,40 @@ body {
     z-index: 10;
   }
 }
+
+.component-error {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 50vw;
+    height: auto;
+    aspect-ratio: 1/1;
+    margin: auto;
+    background: url("/img/alarm_notice.svg") no-repeat 50% 50%;
+    background-size: 100%;
+    opacity: 0.02;
+  }
+
+  &-message {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    border: 10px solid transparent;
+    border-left: 10px dashed var(--gray);
+    font: 500 24px/1 $sans;
+    color: var(--main);
+  }
+}

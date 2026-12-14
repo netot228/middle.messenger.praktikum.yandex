@@ -13,7 +13,6 @@ export default class ProfilePasswordForm extends BaseComponent<ProfilePasswordFo
   protected events: EventListType = {
     submit: (e: SubmitEvent) => {
       e.preventDefault();
-      // тут логика проверки данных и отправка
     },
   };
 }

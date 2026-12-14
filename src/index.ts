@@ -1,12 +1,6 @@
 import "./core/registration";
 import "./styles/common.scss";
-// import registerAllPartials from "./register";
 
-// // все страницы подгрузим пока сюда
-// import renderLogin from "./templates/pages/login/login";
-// import renderRegistration from "./templates/pages/registration/registration";
-// import renderChat from "./templates/pages/chat/chat";
-// import renderProfile from "./templates/pages/profile/profile";
 import { renderPage404 } from "./pages/404/404";
 import { renderPage5xx } from "./pages/5xx/5xx";
 
@@ -16,8 +10,6 @@ import { renderChat } from "./pages/chat/chat";
 import { renderProfile } from "./pages/profile/profile";
 
 import renderMenu from "./components/ui/tmp-navigation/tmp-navigation";
-
-// registerAllPartials();
 
 const app = document.getElementById("app");
 if (!app) {
@@ -32,26 +24,25 @@ function routeByParams(root: HTMLElement) {
 
   switch (page) {
     case "login":
-      root.replaceChildren(renderLogin() as Element);
+      root.replaceChildren(renderLogin());
       break;
     case "registration":
-      root.replaceChildren(renderRegistration() as Element);
-
+      root.replaceChildren(renderRegistration());
       break;
     case "chat":
-      root.replaceChildren(renderChat() as Element);
+      root.replaceChildren(renderChat());
       break;
     case "profile":
-      root.replaceChildren(renderProfile() as Element);
+      root.replaceChildren(renderProfile());
       break;
     case "404":
-      root.replaceChildren(renderPage404() as Element);
+      root.replaceChildren(renderPage404());
       break;
     case "5xx":
-      root.replaceChildren(renderPage5xx() as Element);
+      root.replaceChildren(renderPage5xx());
       break;
     default:
-      root.replaceChildren(renderLogin() as Element);
+      root.replaceChildren(renderLogin());
   }
 
   root.append(renderMenu());

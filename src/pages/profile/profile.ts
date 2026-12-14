@@ -3,6 +3,7 @@ import BaseComponent, { type ComponentProps } from "../../core/base-component";
 import type { EventListType } from "../../types/eventtypes";
 import tmpl from "./profile.hbs?raw";
 import formValidator from "../../helpers/form-validator";
+import renderComponent from "../../core/render-component";
 
 export interface ProfileProps {
   id: string;
@@ -47,11 +48,6 @@ export default class Profile extends BaseComponent<ProfileProps> {
   }
 
   private toggledAvatarModal = () => {
-    // if (this.modalChangeAvatar?.classList.contains("show")) {
-    //   this.modalChangeAvatar?.classList.remove("show");
-    // } else {
-    //   this.modalChangeAvatar?.classList.add("show");
-    // }
     this.modalChangeAvatar?.classList.toggle("show");
   };
 
@@ -116,6 +112,6 @@ export default class Profile extends BaseComponent<ProfileProps> {
   };
 }
 
-export function renderProfile() {
-  return new Profile(profileData).getElement();
+export function renderProfile(): HTMLElement {
+  return renderComponent({ Component: Profile, data: profileData });
 }

@@ -6,6 +6,8 @@ import { type ChatItemProps } from "./chat-item/chat-item";
 import mockChatList from "../../mock/chats.json";
 import mockChatDialog from "../../mock/tmp_chat.json";
 
+import renderComponent from "../../core/render-component";
+
 import { type ChatData } from "./chat-dialog/chat-dialog";
 
 interface ChatProps {
@@ -92,6 +94,6 @@ export default class Chat extends BaseComponent<ChatProps> {
   };
 }
 
-export function renderChat() {
-  return new Chat({}).getElement();
+export function renderChat(): HTMLElement {
+  return renderComponent({ Component: Chat });
 }
