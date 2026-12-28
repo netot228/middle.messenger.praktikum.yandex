@@ -1,14 +1,9 @@
-<div class="emoji">
-  {{!-- пока сделаем заглушку и сет будет показываться по ховеру --}}
-  {{> ActionButton
-    type='button'
-    title=""
-    class_modificator="emoji-button"
-    aria_label="Добавить иконку"
-  }}
+<div class="emoji" ref="{{ ref }}">
+
+  {{{Button type="button" className="emoji-button" ariaLabel="Добавить иконку"}}}
 
   <div class="emoji-data">
-    {{!-- вот этот эмоджи сет любезно сформировала мне алиса --}}
+
     <div class="emoji-tabs">
       <button class="emoji-tab active" type="button" data-group="smiles">😀</button>
       <button class="emoji-tab" type="button" data-group="gestures">👍</button>
@@ -89,7 +84,5 @@
       <button class="emoji-item" type="button" data-emoji="&#127752;">&#127752;</button>
       <button class="emoji-item" type="button" data-emoji="&#127763;">&#127763;</button>
     </div>
-
-    {{!-- N.B. прикрутить переклюк к табам эмодзи --}}
   </div>
 </div>

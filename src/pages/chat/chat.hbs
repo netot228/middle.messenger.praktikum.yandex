@@ -1,0 +1,58 @@
+{{! prettier-ignore }}
+<div class="chat">
+  <nav class="chat-nav">
+
+    <div class="chat-nav-header">
+      {{{Link
+        href="/#page=profile"
+        text=""
+        className="chat-setting-button"
+        ariaLabel="Настройки профиля"
+      }}}
+
+      {{!-- форму выносить не буду, потому как она часть навигационной части по чатам и фильтрует по строке список чатов  --}}
+      <form class="chat-search" ref="searchForm">
+
+        {{{Input
+            type="text"
+            ref="search"
+            name="search"
+            inputId="_id_input_search"
+            label="Поиск"
+            className="chat-search-field"
+        }}}
+
+        {{{Button
+            type='submit'
+            ref="search_submit"
+            className="chat-search-button"
+            ariaLabel="Искать"
+        }}}
+
+      </form>
+
+      </div>
+
+    <div class="chat-list">
+
+      <ul class="chat-list-wrapper" ref="chatListWrapper">
+        {{#each chats}}
+
+          {{{ ChatItem data=this }}}
+
+        {{/each}}
+      </ul>
+    </div>
+
+  </nav>
+  <div class="chat-mainarea">
+
+    {{#if dialog}}
+      {{{ ChatDialog dialog=dialog }}}
+    {{else}}
+      <div class="chat-mainarea-entry">Выберите чат чтобы отправить сообщение</div>
+    {{/if}}
+
+
+  </div>
+</div>

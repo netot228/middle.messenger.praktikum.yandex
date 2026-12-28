@@ -1,0 +1,59 @@
+<div class="chat-mainarea-wrapper">
+  <div class="chat-mainarea-header">
+    {{> Avatar
+      avatarUrl=dialog.avatar
+      name=dialog.title
+    }}
+    <h1 class="title">{{ dialog.title }}</h1>
+
+    <div class="menu">
+      {{{Button type="button" className="menu-button" ariaLabel="Меню чата"}}}
+
+      <nav class="menu-content" data-userid="{{ dialog.id }}">
+        {{{Button type="button" className="action-link add-user" ariaLabel="Добавить пользователя" textContent="Добавить пользователя"}}}
+        {{{Button type="button" className="action-link delete-user" ariaLabel="Удалить пользователя" textContent="Удалить пользователя"}}}
+      </nav>
+
+    </div>
+
+  </div>
+
+  <div class="chat-mainarea-dialog">
+    <ul class="chat-mainarea-dialog-wrapper">
+      {{#each dialog.messages}}
+        <li class="message {{ sender }}" data-messageid="{{ id }}">{{{ html }}}</li>
+      {{/each}}
+    </ul>
+
+  </div>
+
+  <div class="chat-mainarea-sendzone">
+    <form class="chat-mainarea-form" ref="chatSendMessageForm">
+      <div class="media">
+        {{{Button type="button" className="media-button" ariaLabel="Загрузить медиа"}}}
+
+        <div class="media-content">
+          {{!-- пока заглушки на простой инпут, потом переделаю на InputFile, так как у него будет свой холдер --}}
+          {{!-- пока они ничего не делают --}}
+          {{{Input type="file" ref="file" name="file" inputId="_id_send_picture_to_chat" needLabel="true" label="Загрузить картинку" className="add-picture"}}}
+          {{{Input type="file" ref="file" name="file" inputId="_id_send_picture_to_chat" needLabel="true" label="Загрузить файл" className="add-file"}}}
+        </div>
+      </div>
+
+      <textarea
+        id="_id_chat_input"
+        name="message"
+        rows="1"
+        data-id="_id_chat_input"
+        placeholder="Сообщение"
+        ref="chatTextArea"
+      ></textarea>
+
+      {{> EmojiSet
+        ref="mainEmoji"
+      }}
+
+      {{{Button type="submit" className="send-message-button" ariaLabel="Отправить сообщение"}}}
+    </form>
+  </div>
+</div>

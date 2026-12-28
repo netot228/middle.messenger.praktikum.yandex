@@ -1,11 +1,11 @@
 $gap: 8px;
-
 $sans: "Source Sans 3", sans-serif;
 $serif: georgia, serif;
 
 // неизменяемые цвета не зависят от цветовой схемы
 $light: #f1f4fc;
 $dark: #202020;
+
 // миксин для кастомизации под
 
 @mixin screenW($size) {
@@ -43,6 +43,7 @@ $dark: #202020;
   scrollbar-color: $thumbColor $trackColor;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
+
   // ставим чтобы прилипал по оси y
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;

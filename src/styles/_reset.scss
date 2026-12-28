@@ -18,12 +18,11 @@
   box-shadow: none;
   color: inherit;
 }
+
 html {
-  -moz-tab-size: 4;
   tab-size: 4;
-  -ms-text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
-  word-break: break-word;
+  text-size-adjust: 100%;
+  overflow-wrap: break-word;
   font-size: 10px;
 }
 
@@ -35,6 +34,7 @@ ol[role="list"] {
 a:not([class]) {
   text-decoration-skip-ink: auto;
 }
+
 :link,
 :visited {
   text-decoration: none;
@@ -50,13 +50,15 @@ blockquote,
 q {
   quotes: none;
 }
-blockquote:before,
-blockquote:after,
-q:before,
-q:after {
+
+blockquote::before,
+blockquote::after,
+q::before,
+q::after {
   content: "";
   content: none;
 }
+
 table {
   border-collapse: collapse;
   border-spacing: 0;

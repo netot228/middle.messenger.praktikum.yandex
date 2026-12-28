@@ -10,14 +10,30 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "start": "vite build && vite preview"
+    "start": "vite build && vite preview",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "lint:ts": "eslint src",
+    "lint:ts:fix": "eslint --fix src",
+    "lint:scss": "stylelint \"src/**/*.{scss,css}\"",
+    "lint:scss:fix": "stylelint \"src/**/*.{scss,css}\" --fix",
+    "lint": "pnpm lint:ts && pnpm lint:scss"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@eslint/js": "^10.0.1",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.0.0",
     "@poliklot/prettier-plugin-handlebars": "^0.4.2",
+    "@types/node": "^26.6.6",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.15.0",
+    "jiti": "^2.7.0",
     "prettier": "^3.10.1",
-    "typescript": "~7.0.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
     "vite": "^8.3.6"
   },
   "dependencies": {
